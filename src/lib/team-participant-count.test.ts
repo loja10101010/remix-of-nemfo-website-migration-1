@@ -9,7 +9,7 @@ describe('general package allocation', () => {
     const pax = packageParticipantCount(6, 140);
     expect(pax).toBe(146);
     expect(basePriceSubtotal(250_000, 'per pax', pax)).toBe(36_500_000);
-    expect(basePriceSubtotal(4_750_000, 'per bus per hari', pax)).toBe(14_250_000);
+    expect(basePriceSubtotal(4_750_000, 'per bus per hari', pax)).toBe(42_750_000);
     expect(basePriceSubtotal(250_000, 'per orang per hari', pax)).toBe(4_500_000);
   });
 });

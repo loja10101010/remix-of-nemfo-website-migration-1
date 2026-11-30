@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyMarkup,
+  busCount,
   basePriceMultiplierLabel,
   basePriceSubtotal,
   basePriceRowSubtotal,
@@ -15,9 +16,14 @@ import {
 
 describe('basePriceSubtotal', () => {
   it('charges non-legrest big buses at 4,750,000 each per day for three buses over three days, not per pax', () => {
-    expect(basePriceSubtotal(4_750_000, 'per bus per hari', 150)).toBe(14_250_000);
+    expect(basePriceSubtotal(4_750_000, 'per bus per hari', 150)).toBe(42_750_000);
     expect(basePriceSubtotal(4_750_000, 'per bus per hari', 200, undefined, { buses: 3, days: 2 })).toBe(28_500_000);
     expect(basePriceSubtotal(4_750_000, 'per bus per hari', 150, undefined, { buses: 3, days: 3 })).toBe(42_750_000);
+  });
+  it('defaults to three buses when the bus quantity is omitted or blank', () => {
+    expect(busCount().buses).toBe(3);
+    expect(busCount({ buses: Number.NaN }).buses).toBe(3);
+    expect(basePriceSubtotal(4_750_000, 'per bus per hari', 150, undefined, { days: 1 })).toBe(14_250_000);
   });
   it.each(TEAM_MC_FORMATIONS)('calculates MC formation $id per person instead of 150 pax', formation => {
     const quantities: Record<string, number> = { 'pria-2': 2, 'pria-wanita': 2, 'wanita-2': 2, 'pria-1': 1, 'wanita-1': 1 };
