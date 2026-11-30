@@ -6,7 +6,7 @@ export const clientHotelRecovery: ClientPackage = {
   "name": "Raker Elnusa · 3 pilihan hotel",
   "client": "Elnusa",
   "pax": 150,
-  "total": 288006000,
+  "total": 276005750,
   "facilities": [
     "Sabda Alam - Meriah — 14 kamar × 1 malam",
     "Sabda Alam - Indah — 4 kamar × 1 malam",
@@ -36,7 +36,7 @@ export const clientHotelRecovery: ClientPackage = {
     {
       "label": "Sabda Alam",
       "dates": "16–18 Des",
-      "total": 288006000,
+      "total": 276005750,
       "facilities": [
         "Sabda Alam - Meriah — 14 kamar × 1 malam",
         "Sabda Alam - Indah — 4 kamar × 1 malam",
@@ -66,7 +66,7 @@ export const clientHotelRecovery: ClientPackage = {
     {
       "label": "Danau Dariza",
       "dates": "17–19 Des",
-      "total": 331070460,
+      "total": 317275858,
       "facilities": [
         "Danau Dariza - 17 Des 2026 — 12 Gadang, 11 Sunda, 12 Batak Superior, 2 NTT, 1 Bali + 74 extra bed",
         "Danau Dariza - 18 Des 2026 — 6 Single Share, 116 Four Share, 2 NTT, 1 Bali + 16 extra bed + 28 paket makan & fasilitas",
@@ -84,7 +84,7 @@ export const clientHotelRecovery: ClientPackage = {
     {
       "label": "Cahaya Villa",
       "dates": "20–22 Des",
-      "total": 457740000,
+      "total": 438667500,
       "facilities": [
         "Cahaya Villa - Vila Suite — 6 kamar × 2 malam, termasuk sarapan",
         "Cahaya Villa - Vila One Bedroom — 19 kamar × 2 malam, termasuk sarapan",

@@ -3,15 +3,28 @@ import { readFileSync } from 'node:fs';
 import { clientHotelRecovery } from './client-hotel-recovery.server';
 import { parseWorksheetBackup } from './team-worksheet-backup';
 import { packageSellingTotal } from './client-package';
+import { findTravelPlan } from './travel-plan-access.server';
+import { paymentRows } from './travel-plan-cost';
 
 const snapshot = parseWorksheetBackup(readFileSync('database/team-worksheet-recovery.json', 'utf8'));
 
 describe('owner-approved hotel recovery', () => {
-  for (const [hotel, expected] of [['Sabda Alam', 288006000], ['Danau Dariza', 331070460], ['Cahaya Villa', 457740000]] as const) {
+  it('restores the owner-approved 15 percent markup', () => {
+    expect(snapshot.settings.markup).toBe('15');
+  });
+  it('calculates payments from the revised 15 percent selling totals', () => {
+    const plan = findTravelPlan('171819');
+    if (!plan) throw new Error('Expected plan');
+    const rows = paymentRows(plan, clientHotelRecovery.options);
+    expect(rows.map(row => row.total)).toEqual([276005750, 317275858, 438667500]);
+    expect(rows.map(row => row.dp)).toEqual([138010000, 158640000, 219340000]);
+    expect(rows.map(row => row.balance)).toEqual([137995750, 158635858, 219327500]);
+  });
+  for (const [hotel, expected] of [['Sabda Alam', 276005750], ['Danau Dariza', 317275858], ['Cahaya Villa', 438667500]] as const) {
     it(`${hotel} retains the approved client total and worksheet math`, () => {
       const selected = new Set(snapshot.settings.selectedIds);
       const rows = snapshot.prices.filter(row => selected.has(row.id) && (!row.category.startsWith('Akomodasi') || row.category === `Akomodasi · ${hotel}`));
-      expect(packageSellingTotal(rows, 150, { people: 6, days: 3 }, { men: 1, women: 0 }, 20, { buses: 3, days: 3 })).toBe(expected);
+      expect(packageSellingTotal(rows, 150, { people: 6, days: 3 }, { men: 1, women: 0 }, 15, { buses: 3, days: 3 })).toBe(expected);
       expect(clientHotelRecovery.options?.find(option => option.label === hotel)?.total).toBe(expected);
     });
   }

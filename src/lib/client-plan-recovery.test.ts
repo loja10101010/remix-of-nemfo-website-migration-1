@@ -8,7 +8,7 @@ describe('client page survives remix', () => {
         if (state === 'unavailable') throw new Error('Missing configuration or table');
         return null;
       });
-      expect(result.clientPackage?.options?.map(option => option.total)).toEqual([288006000, 331070460, 457740000]);
+      expect(result.clientPackage?.options?.map(option => option.total)).toEqual([276005750, 317275858, 438667500]);
       expect(result.plan?.payment?.dpPercent).toBe(50);
       expect(result.plan?.payment?.balanceDue).toBe('H-3 acara');
       expect(result.plan?.bonus?.find(bonus => bonus.id === 'merchandise-garut')?.packagesPerPerson).toBe(1);
@@ -26,6 +26,6 @@ describe('client page survives remix', () => {
     const first = await resolveClientPlan('171819', async () => null);
     if (!first.clientPackage) throw new Error('Expected snapshot');
     first.clientPackage.total = 0;
-    expect((await resolveClientPlan('171819', async () => null)).clientPackage?.total).toBe(288006000);
+    expect((await resolveClientPlan('171819', async () => null)).clientPackage?.total).toBe(276005750);
   });
 });

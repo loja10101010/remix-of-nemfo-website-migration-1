@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Turunkan markup menjadi 15%; selaraskan total tiga hotel, pembayaran, dan salinan pemulihan.
+
 - [x] Sesuaikan keterangan halaman klien dengan harga dan fasilitas paket terbaru; hapus klaim paket lama yang tidak sesuai.
 
 - [x] Hapus kata “final” pada halaman klien agar penawaran tampil profesional.

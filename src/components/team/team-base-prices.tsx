@@ -32,7 +32,7 @@ export default function TeamBasePrices() {
   const qc = useQueryClient();
   const [personalRoomsInput, setPersonalRoomsInput] = useState('6');
   const [sharingInput, setSharingInput] = useState('144');
-  const [markupInput, setMarkupInput] = useState('20');
+  const [markupInput, setMarkupInput] = useState('15');
   const [tlPeopleInput, setTlPeopleInput] = useState(String(TEAM_CREW_DEFAULT.people));
   const [tlDaysInput, setTlDaysInput] = useState(String(TEAM_CREW_DEFAULT.days));
   const [busInput, setBusInput] = useState(String(TEAM_BUS_DEFAULT.buses));
@@ -57,9 +57,9 @@ export default function TeamBasePrices() {
   const settings = useQuery({
     queryKey: ['team', 'worksheet-settings'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('team_worksheet_settings').select('data, updated_at').eq('id', 'shared').maybeSingle();
+      const { data, error } = await supabase.from('team_worksheet_settings').select('id, data, updated_at').order('updated_at', { ascending: false }).limit(1).maybeSingle();
       if (error) throw error;
-      return data ?? { data: {}, updated_at: 'initial' };
+      return data ?? { id: 'aa3cb908-cc34-43f8-8466-54993d20b805', data: {}, updated_at: 'initial' };
     },
     refetchOnWindowFocus: false,
   });
@@ -140,7 +140,7 @@ export default function TeamBasePrices() {
     setSettingsSaving(true);
     let active = true;
     const timer = setTimeout(async () => {
-      const { error } = await supabase.from('team_worksheet_settings').upsert({ id: 'shared', data: result.data, updated_at: new Date().toISOString() });
+      const { error } = await supabase.from('team_worksheet_settings').upsert({ id: settings.data?.id ?? 'aa3cb908-cc34-43f8-8466-54993d20b805', data: result.data, updated_at: new Date().toISOString() });
       if (!active) return;
       if (!error) savedSettings.current = settingsText;
       setSettingsError(Boolean(error)); setSettingsSaving(false);
