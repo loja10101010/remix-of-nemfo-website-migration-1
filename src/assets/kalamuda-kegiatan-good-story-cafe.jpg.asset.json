@@ -1,11 +1,11 @@
 {
-  "asset_id": "14f98a8c-3319-479d-b800-531b2d51016a",
-  "content_type": "image/jpeg",
-  "created_at": "2026-11-30T09:00:37Z",
+  "version": 1,
+  "asset_id": "93c43062-d991-44a9-b03e-f2d3f096b92e",
+  "project_id": "6d3bee23-d33e-494e-b02e-76cb5706498a",
+  "url": "/__l5e/assets-v1/93c43062-d991-44a9-b03e-f2d3f096b92e/kalamuda-kegiatan-good-story-cafe.jpg",
+  "r2_key": "a/v1/6d3bee23-d33e-494e-b02e-76cb5706498a/93c43062-d991-44a9-b03e-f2d3f096b92e/kalamuda-kegiatan-good-story-cafe.jpg",
   "original_filename": "kalamuda-kegiatan-good-story-cafe.jpg",
-  "project_id": "04d6c3d9-0f61-4ba7-97d7-b8bb334bdf3b",
-  "r2_key": "a/v1/04d6c3d9-0f61-4ba7-97d7-b8bb334bdf3b/14f98a8c-3319-479d-b800-531b2d51016a/kalamuda-kegiatan-good-story-cafe.jpg",
   "size": 244532,
-  "url": "/__l5e/assets-v1/14f98a8c-3319-479d-b800-531b2d51016a/kalamuda-kegiatan-good-story-cafe.jpg",
-  "version": 1
+  "content_type": "image/jpeg",
+  "created_at": "2026-11-30T11:52:48Z"
 }
