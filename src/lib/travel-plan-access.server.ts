@@ -4,7 +4,7 @@ import { busesNeeded, type TravelPlan } from "./travel-plan-cost";
 const PAX = 150;
 const elnusa: TravelPlan = {
   client: "Elnusa", title: "Rapat Kerja (Raker) Garut", dates: "17–19 Desember 2026", pax: PAX,
-  status: "Draf perencanaan · harga perkiraan, menunggu konfirmasi vendor",
+  status: "Draf perencanaan · harga perkiraan, menunggu konfirmasi ketersediaan",
   itinerary: [
     { day: "Kamis, 17 Des", items: ["17.00 berangkat dari Jakarta ke Garut", "Tiba & check-in Sabda Alam, istirahat"] },
     { day: "Jumat, 18 Des", items: ["Sarapan di Sabda Alam", "Rafting", "Makan siang di restoran lokal Garut", "Malam: Gala Dinner di Sabda Alam (backdrop, MC, organ tunggal & penyanyi, photobooth)"] },
@@ -53,7 +53,7 @@ const elnusa: TravelPlan = {
       perks: ["Bus legrest 40 kursi, lebih lega", "Foto + video after-movie Raker", "Kaos Raker & sesi team building"] },
   ],
   advantages: [
-    "Tim lokal Garut: paham rute, vendor, dan waktu tempuh terbaik",
+    "Tim lokal Garut: paham rute, lokasi, dan waktu tempuh terbaik",
     "Satu kontak untuk semua: hotel, transport, aktivitas, dan gala dinner",
     "Berpengalaman sebagai event organizer: MC, hiburan, backdrop, photobooth dari tim sendiri",
     "Estimasi harga jelas sejak awal, bisa disesuaikan dengan anggaran",
@@ -119,9 +119,9 @@ const elnusa: TravelPlan = {
   payment: {
     dpPercent: 50,
     balanceDue: "H-3 acara",
-    rundownNote: "Jadwal di halaman ini masih rancangan. Rundown resmi — jam kegiatan, susunan acara, nama vendor, dan kontak lapangan — baru dikirim setelah uang muka (DP) diterima tim Nempo.",
+    rundownNote: "Jadwal di halaman ini masih rancangan. Rundown resmi — jam kegiatan, susunan acara, dan kontak lapangan — baru dikirim setelah uang muka (DP) diterima tim Nempo.",
   },
-  notes: ["Semua harga adalah perkiraan dan dapat berubah setelah konfirmasi vendor.", "Bus sudah termasuk BBM, tol, parkir, dan driver.", "Belum termasuk belanja oleh-oleh pribadi dan tiket masuk tambahan."],
+  notes: ["Semua harga adalah perkiraan dan dapat berubah setelah konfirmasi ketersediaan.", "Bus sudah termasuk BBM, tol, parkir, dan driver.", "Belum termasuk belanja oleh-oleh pribadi dan tiket masuk tambahan."],
 };
 
 const PLANS: Record<string, { code: string; plan: TravelPlan }> = { "171819": { code: "171819", plan: elnusa } };

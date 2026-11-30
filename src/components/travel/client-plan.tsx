@@ -83,7 +83,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
     </section>
 
     <section className="tp-section">
-      <SectionHead no="02" eyebrow="Itinerary" title="Rancangan perjalanan" desc={plan.payment ? "Jadwal masih rancangan — rundown resmi dengan jam pasti, nama vendor, dan kontak lapangan dikirim setelah DP diterima." : undefined} />
+      <SectionHead no="02" eyebrow="Itinerary" title="Rancangan perjalanan" desc={plan.payment ? "Jadwal masih rancangan — rundown resmi dengan jam pasti dan kontak lapangan dikirim setelah DP diterima." : undefined} />
       <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">{plan.itinerary.map((d, i) => <li key={d.day} className="tp-day">
         <p className="tp-meta flex items-center gap-2"><MapPinned className="size-3.5" />Hari {i + 1}</p>
         <h4 className="mt-2 text-lg font-semibold tracking-tight">{d.day}</h4>
@@ -96,7 +96,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
       </div>
       {plan.agendaOptions?.length ? <div className="mt-10" data-no-deer>
         <h4 className="tp-title text-xl sm:text-2xl">Agenda lain untuk momen yang lebih berarti</h4>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">Pilihan tambahan, bukan seluruhnya masuk rundown atau harga paket. Bisa menggantikan atau melengkapi kegiatan setelah durasi, vendor, dan anggarannya disepakati.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">Pilihan tambahan, bukan seluruhnya masuk rundown atau harga paket. Bisa menggantikan atau melengkapi kegiatan setelah durasi dan anggarannya disepakati.</p>
         <div className="tp-grid mt-6 md:grid-cols-2">{plan.agendaOptions.map(a => { const Icon = AGENDA_ICONS[a.id] ?? Compass; return <article key={a.id} className="tp-cell flex flex-col">
           <div className="flex items-center gap-3"><span className="tp-icon grid size-10 shrink-0 place-items-center rounded-full"><Icon className="size-[18px]" strokeWidth={1.5} /></span><p className="tp-meta">{a.timing}</p></div>
           <h5 className="mt-4 text-lg font-semibold">{a.name}</h5>
@@ -219,7 +219,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
       </ul>
       {contents.excluded.length ? <div className="mt-5 border-t border-border pt-4"><h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Belum termasuk</h4><ul className="mt-3 space-y-2 text-sm text-muted-foreground">{contents.excluded.map(line => <li key={line.item} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0" /><span>{line.item}</span></li>)}</ul></div> : null}
       </details>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi vendor dan lingkup acara.</p>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi ketersediaan dan lingkup acara.</p>
     </div>
   </article>;
 }
@@ -248,7 +248,7 @@ function HotelOptionCard({ plan, option }: { plan: TravelPlan; option: ClientPac
           {option.facilities.map((f, i) => <li key={i} className="flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0 break-words">{f}</span></li>)}
         </ul>
       </details>
-      <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi vendor dan lingkup acara.</p>
+      <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi ketersediaan dan lingkup acara.</p>
     </div>
   </article>;
 }
@@ -282,7 +282,7 @@ function PaymentSection({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions
     <div className="tp-grid mt-8 sm:grid-cols-3" data-no-deer>
       <PayCard icon={Wallet} title={`DP ${terms.dpPercent}%`} text="Dibayar satu kali setelah salah satu pilihan di atas disetujui. Besarannya mengikuti total yang dipilih." />
       <PayCard icon={CalendarClock} title={`Pelunasan ${terms.balanceDue}`} text={`Sisa pembayaran dibayar sekali, paling lambat ${terms.balanceDue}.`} />
-      <PayCard icon={ScrollText} title="Rundown acara" text="Jam kegiatan, susunan acara, nama vendor, dan kontak lapangan menyusul begitu DP masuk." />
+      <PayCard icon={ScrollText} title="Rundown acara" text="Jam kegiatan, susunan acara, dan kontak lapangan menyusul begitu DP masuk." />
     </div>
     <div className="mt-6 hidden overflow-x-auto rounded-xl border border-border sm:block">
       <table className="tp-table w-full min-w-[560px] text-sm">

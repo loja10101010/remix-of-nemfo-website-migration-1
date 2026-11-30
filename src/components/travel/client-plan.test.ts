@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 // Owner rule: the client-facing Tour & Travel page shows the price total only.
 // Itemized costs, bus unit prices, the management fee, and the price math live in the team workspace.
 const clientPage = readFileSync(`${process.cwd()}/src/components/travel/client-plan.tsx`, "utf8");
+const planCopy = readFileSync(`${process.cwd()}/src/lib/travel-plan-access.server.ts`, "utf8");
 const teamCalculator = readFileSync(`${process.cwd()}/src/components/team/team-travel-calculator.tsx`, "utf8");
 
 describe("halaman klien Tour & Travel hanya menampilkan harga total", () => {
@@ -28,7 +29,12 @@ describe("halaman klien Tour & Travel hanya menampilkan harga total", () => {
 
   it("tetap menampilkan catatan harga perkiraan", () => {
     expect(clientPage).toContain("plan.notes.map");
-    expect(clientPage).toContain("Harga final menunggu konfirmasi vendor");
+    expect(clientPage).toContain("Harga final menunggu konfirmasi ketersediaan");
+  });
+
+  it("tidak menyebut vendor di halaman klien karena layanan disediakan Nempo sendiri", () => {
+    expect(clientPage.toLowerCase()).not.toContain("vendor");
+    expect(planCopy.toLowerCase()).not.toContain("vendor");
   });
 
   it("perhitungan detail tetap ada di ruang kerja tim", () => {
