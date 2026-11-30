@@ -64,9 +64,23 @@ export function roundDp(n: number) {
 /** DP, balance, and per-pax DP for one package, from the terms carried by the plan. */
 export function packagePayment(plan: TravelPlan, pkg: TravelPackage) {
   const t = packageTotal(plan, pkg);
-  const percent = plan.payment?.dpPercent ?? 30;
+  const percent = plan.payment?.dpPercent ?? 50;
   const dp = roundDp(t.total * percent / 100);
   return { ...t, dpPercent: percent, dp, balance: t.total - dp, dpPerPax: Math.round(dp / plan.pax) };
+}
+
+/** Payment rows on the client page: the hotel offers shown above, otherwise the plan's own packages. */
+export type PaymentRow = { key: string; name: string; total: number; dp: number; balance: number; dpPerPax: number };
+export function paymentRows(plan: TravelPlan, hotelOptions?: { label: string; total: number }[]): PaymentRow[] {
+  const percent = plan.payment?.dpPercent ?? 50;
+  if (hotelOptions?.length) return hotelOptions.map(o => {
+    const dp = roundDp(o.total * percent / 100);
+    return { key: o.label, name: o.label, total: o.total, dp, balance: o.total - dp, dpPerPax: Math.round(dp / Math.max(1, plan.pax)) };
+  });
+  return plan.packages.map(pkg => {
+    const pay = packagePayment(plan, pkg);
+    return { key: pkg.id, name: pkg.name, total: pay.total, dp: pay.dp, balance: pay.balance, dpPerPax: pay.dpPerPax };
+  });
 }
 
 /** Summary lines every package card shows before listing that package's own extras. */

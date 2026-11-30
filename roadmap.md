@@ -57,3 +57,5 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] Aktifkan akses tim dengan password baru tersimpan aman dan masuk email diaktifkan.
 - [ ] Akses admin: pemilik perlu membuka /admin → Aktifkan akun lalu memverifikasi email.
 - [x] Tambahkan bonus merchandise Garut 1 paket per orang pada seluruh pilihan hotel klien Elnusa tanpa mengubah harga; diperiksa di ponsel dan komputer.
+- [x] Hapus bagian "Kebutuhan acara yang masih perlu dikonfirmasi" di halaman klien.
+- [x] DP 50% dan pelunasan H-3 acara; tabel pembayaran di bawah memakai nama dan total kartu pilihan hotel di atas.
