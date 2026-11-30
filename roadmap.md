@@ -51,7 +51,9 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] 19 tabel ruang kerja tim dibangun ulang dari definisi tipe lama (portfolio_events, page_content, profiles, team_*, lomba_pendaftaran) + 4 fungsi ruang kerja: cadangan lembar kerja, pemulihan, dan buka paket klien
 - [x] Isi bawaan restore-after-remix.sql masuk: 11 slide beranda, 7 mitra, 12 portofolio kegiatan, alias admin, catatan arsip media
 - [x] Isi bawaan menyusul masuk: database/tour-travel-content.sql (teks halaman Tour & Travel) dan database/team-base-prices-content.sql (28 baris harga dasar, 25 sudah berisi harga, 14 baris hotel Sabda Alam)
-- [ ] Akun tim dan admin belum dibuat
+- [x] Akun tim dibuat dan masuk ke Penyusunan Paket berhasil; akun admin masih memerlukan aktivasi dan verifikasi email pemilik.
 - [x] Sesuaikan tes harga bus dengan keputusan pemilik: default 3 bus; 32 tes terkait lulus.
-- [ ] Verifikasi lembar kerja keuangan Nempo Tim setelah masuk: 28 baris harga tersedia, tetapi login tertahan password yang ditolak karena lemah.
-- [ ] Aktifkan akses tim: password tersimpan aman tetapi perlu diganti dengan yang lebih kuat; akses admin tetap melalui verifikasi email pemilik di /admin → Aktifkan akun.
+- [x] Verifikasi lembar kerja keuangan Nempo Tim setelah masuk: 28 baris harga tersedia, bus Rp42.750.000 untuk 3 bus × 3 hari.
+- [x] Aktifkan akses tim dengan password baru tersimpan aman dan masuk email diaktifkan.
+- [ ] Akses admin: pemilik perlu membuka /admin → Aktifkan akun lalu memverifikasi email.
+- [x] Tambahkan bonus merchandise Garut 1 paket per orang pada seluruh pilihan hotel klien Elnusa tanpa mengubah harga; diperiksa di ponsel dan komputer.

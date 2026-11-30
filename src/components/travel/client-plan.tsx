@@ -152,7 +152,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
 
       {plan.bonus?.length ? <div className="tp-dark mt-10 rounded-2xl p-6 sm:p-10" data-no-deer>
         <p className="tp-hero-eyebrow">Bonus dari Nempo</p>
-        <h4 className="tp-title mt-3 max-w-2xl text-2xl sm:text-3xl">Dokumentasi yang langsung bisa dipakai tim</h4>
+        <h4 className="tp-title mt-3 max-w-2xl text-2xl sm:text-3xl">Merchandise Garut & dokumentasi kegiatan</h4>
         <p className="mt-3 max-w-2xl text-sm leading-7 opacity-75">Agency lain biasanya mengirim file mentah beberapa hari setelah acara. Nempo merapikannya jadi satu halaman website dan merilis laporan di hari yang sama.</p>
         <div className="mt-8 grid gap-8 md:grid-cols-2">{plan.bonus.map(b => { const Icon = BONUS_ICONS[b.id] ?? Camera; return <article key={b.id} className="tp-dark-item flex gap-4 pt-6">
           <span className="tp-dark-icon grid size-11 shrink-0 place-items-center rounded-full"><Icon className="size-5" strokeWidth={1.5} /></span>
@@ -332,7 +332,7 @@ function PayCard({ icon: Icon, title, text }: { icon: typeof Bus; title: string;
   </article>;
 }
 
-const BONUS_ICONS: Record<string, typeof Bus> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
+const BONUS_ICONS: Record<string, typeof Bus> = { "merchandise-garut": ShoppingBag, "dokumentasi-digital": Link2, "live-report": Clapperboard };
 const BENEFIT_ICONS: Record<string, typeof Bus> = { "website-acara": PanelsTopLeft, "konsep-perusahaan": Palette, "rekap-acara": FileCheck2 };
 const AGENDA_ICONS: Record<string, typeof Bus> = { "awarding": Award, "talent-show": MicVocal, "workshop-budaya": Palette, "refleksi-tim": MessagesSquare };
 const ENTERTAINMENT_ICONS: Record<string, typeof Bus> = { "bajidoran": Drum, "akustik": Guitar, "full-band": Music2, "dangdut": MicVocal };

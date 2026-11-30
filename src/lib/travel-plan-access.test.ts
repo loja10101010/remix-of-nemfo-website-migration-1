@@ -35,7 +35,7 @@ describe("optional client agendas", () => {
   }
   it("creative support stays separate from the two documentation bonuses", () => {
     expect(plan?.creativeBenefits?.map(benefit => benefit.id)).toEqual(["website-acara", "konsep-perusahaan", "rekap-acara"]);
-    expect(plan?.bonus?.map(bonus => bonus.id)).toEqual(["dokumentasi-digital", "live-report"]);
+    expect(plan?.bonus?.map(bonus => bonus.id)).toEqual(["merchandise-garut", "dokumentasi-digital", "live-report"]);
   });
   it("agenda suggestions do not add costs to existing packages", () => {
     if (!plan) throw new Error("Expected client plan");
@@ -47,6 +47,15 @@ describe("optional client agendas", () => {
 });
 
 describe("client travel plan documentation bonus", () => {
+  it("includes one merchandise package per person without changing package prices", () => {
+    if (!plan) throw new Error("Expected client plan");
+    const merchandise = plan.bonus?.find(b => b.id === "merchandise-garut");
+    expect(merchandise?.packagesPerPerson).toBe(1);
+    const withoutMerchandise = { ...plan, bonus: plan.bonus?.filter(b => b.id !== "merchandise-garut") };
+    for (const pkg of plan.packages) {
+      expect(packageTotal(plan, pkg).total).toBe(packageTotal(withoutMerchandise, pkg).total);
+    }
+  });
   it("offers the digital documentation link bonus", () => {
     const bonus = plan?.bonus?.find(b => b.id === "dokumentasi-digital");
     expect(bonus?.title).toContain("tautan");

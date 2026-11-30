@@ -61,6 +61,13 @@ const elnusa: TravelPlan = {
   ],
   bonus: [
     {
+      id: "merchandise-garut",
+      title: "Merchandise Garut · 1 paket per orang",
+      description: "Setiap peserta mendapat bonus 1 paket merchandise Garut tanpa tambahan biaya.",
+      detail: "Isi paket merchandise dikonfirmasi bersama tim Nempo sebelum keberangkatan.",
+      packagesPerPerson: 1,
+    },
+    {
       id: "dokumentasi-digital",
       title: "Dokumentasi digital dalam satu tautan",
       description: "Semua foto dan video kegiatan dirapikan menjadi satu halaman website. Cukup bagikan tautannya, seluruh tim bisa membuka, menyimpan, dan membagikan hasilnya sendiri-sendiri tanpa menunggu file dikirim satu per satu.",
