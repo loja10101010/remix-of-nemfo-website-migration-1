@@ -8,6 +8,7 @@ import { useServerFn } from '@tanstack/react-start';
 import ClientPackageView from './client-package-view';
 import type { ClientPackage, ClientPackageOption } from '@/lib/client-package';
 import { packageContents, packageTotal, paymentRows, packageSummaryLines, summaryRowCount, type TravelPlan } from "@/lib/travel-plan-cost";
+import { clientOfferContent } from '@/lib/client-offer-content';
 
 const rp = (n: number) => "Rp " + n.toLocaleString("id-ID");
 
@@ -35,7 +36,7 @@ export function ClientPlan() {
         <Button type="submit" size="lg" disabled={busy || !code.trim()}>{busy ? "Membuka…" : "Buka"}</Button>
       </form>
       {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
-    </div> : plan ? <PlanView plan={plan} hotelOptions={clientPackage?.options} /> : clientPackage ? <ClientPackageView value={clientPackage} /> : null}
+    </div> : plan ? <PlanView plan={clientPackage?.options?.length ? { ...plan, pax: clientPackage.pax, client: clientPackage.client } : plan} hotelOptions={clientPackage?.options} /> : clientPackage ? <ClientPackageView value={clientPackage} /> : null}
   </section>;
 }
 
@@ -50,6 +51,14 @@ function SectionHead({ no, eyebrow, title, desc, id }: { no: string; eyebrow: st
 }
 
 function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: ClientPackageOption[] }) {
+  const offer = clientOfferContent(hotelOptions ?? []);
+  const advantages = offer ? [
+    `Pilihan akomodasi: ${offer.hotels.map(hotel => hotel.name).join(', ')}`,
+    'Tanggal dan rincian kamar tercantum terpisah untuk setiap pilihan hotel',
+    'Transportasi, aktivitas, MC, hiburan dan dokumentasi sesuai daftar fasilitas penawaran',
+    `Total biaya untuk ${plan.pax} peserta tercantum pada masing-masing pilihan hotel`,
+    'Bonus merchandise Garut satu paket per peserta serta dokumentasi digital dari Nempo',
+  ] : plan.advantages;
   return <div className="tp-doc mt-4">
     <div className="travel-hero relative isolate overflow-hidden rounded-[2rem]">
       <img src={landscapeUrl} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
@@ -64,7 +73,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
           <h2 className="tp-hero-title mt-4 max-w-3xl text-4xl sm:text-6xl">{plan.title}</h2>
         </div>
         <dl className="tp-hero-facts grid grid-cols-2 sm:grid-cols-4">
-          {[["Tanggal", plan.dates], ["Peserta", `${plan.pax} orang`], ["Destinasi", "Garut, Jawa Barat"], ["Status", plan.status]].map(([k, v]) => <div key={k} className="min-w-0 px-4 py-3 sm:px-5">
+          {[["Tanggal", offer ? "Sesuai pilihan hotel" : plan.dates], ["Peserta", `${plan.pax} orang`], ["Destinasi", "Garut, Jawa Barat"], ["Status", offer ? "Penawaran perjalanan" : plan.status]].map(([k, v]) => <div key={k} className="min-w-0 px-4 py-3 sm:px-5">
             <dt className="text-[0.68rem] font-medium uppercase tracking-[0.16em] opacity-70">{k}</dt>
             <dd className="mt-1 text-sm font-semibold leading-5">{v}</dd>
           </div>)}
@@ -77,14 +86,24 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
       <div className="tp-grid mt-8 md:grid-cols-3">{plan.concepts.map((c, i) => <article key={c.name} className="tp-cell flex flex-col">
         <p className="tp-meta">Konsep {String(i + 1).padStart(2, "0")} · {c.mood}</p>
         <p className="mt-4 text-xl font-semibold tracking-tight">{c.name}</p>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">{c.description}</p>
-        <ul className="mt-5 space-y-2 border-t border-border pt-4 text-sm">{c.highlights.map(h => <li key={h} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2} />{h}</li>)}</ul>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{offer ? `${c.mood}. Dekorasi dan hiburan mengikuti fasilitas pada pilihan hotel yang disepakati.` : c.description}</p>
+        {!offer && <ul className="mt-5 space-y-2 border-t border-border pt-4 text-sm">{c.highlights.map(h => <li key={h} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2} />{h}</li>)}</ul>}
       </article>)}</div>
     </section>
 
     <section className="tp-section">
-      <SectionHead no="02" eyebrow="Itinerary" title="Rancangan perjalanan" desc={plan.payment ? "Jadwal masih rancangan — rundown resmi dengan jam pasti dan kontak lapangan dikirim setelah DP diterima." : undefined} />
-      <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">{plan.itinerary.map((d, i) => <li key={d.day} className="tp-day">
+      <SectionHead no="02" eyebrow={offer ? "Kegiatan" : "Itinerary"} title={offer ? "Kegiatan dalam penawaran" : "Rancangan perjalanan"} desc={offer ? "Fasilitas bersama dalam seluruh pilihan hotel. Rundown resmi dan kontak lapangan dikirim setelah DP diterima." : plan.payment ? "Jadwal masih rancangan — rundown resmi dengan jam pasti dan kontak lapangan dikirim setelah DP diterima." : undefined} />
+      {offer ? <>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">{offer.groups.map(group => <li key={group.title} className="tp-day">
+          <h4 className="text-lg font-semibold">{group.title}</h4>
+          <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">{group.items.map(item => <li key={item} className="tp-step">{item}</li>)}</ul>
+        </li>)}</ol>
+        <div className="tp-grid mt-10 md:grid-cols-3">{offer.hotels.map(hotel => <article key={hotel.name} className="tp-cell">
+          <h4 className="tp-meta flex items-center gap-2"><BedDouble className="size-3.5" />{hotel.name}</h4>
+          <p className="mt-3 text-sm font-semibold">{hotel.dates}</p>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">{hotel.facilities.map(item => <li key={item}>{item}</li>)}</ul>
+        </article>)}</div>
+      </> : <><ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">{plan.itinerary.map((d, i) => <li key={d.day} className="tp-day">
         <p className="tp-meta flex items-center gap-2"><MapPinned className="size-3.5" />Hari {i + 1}</p>
         <h4 className="mt-2 text-lg font-semibold tracking-tight">{d.day}</h4>
         <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">{d.items.map(it => <li key={it} className="tp-step">{it}</li>)}</ul>
@@ -93,7 +112,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
         <Info icon={BedDouble} title="Penginapan" text={plan.rooms} />
         <Info icon={Compass} title="Aktivitas tambahan" text={plan.extraActivities.join(" · ")} />
         <Info icon={ShoppingBag} title="Oleh-oleh" text={plan.souvenir} />
-      </div>
+      </div></>}
       {plan.agendaOptions?.length ? <div className="mt-10" data-no-deer>
         <h4 className="tp-title text-xl sm:text-2xl">Agenda lain untuk momen yang lebih berarti</h4>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">Pilihan tambahan, bukan seluruhnya masuk rundown atau harga paket. Bisa menggantikan atau melengkapi kegiatan setelah durasi dan anggarannya disepakati.</p>
@@ -104,7 +123,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
           <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground"><span className="font-semibold text-foreground">Perlu disepakati: </span>{a.requirements}</p>
           {!a.includedByDefault ? <p className="mt-auto pt-3 text-xs font-medium text-primary">Opsional · biaya mengikuti lingkup kegiatan</p> : null}
         </article>; })}</div>
-        <p className="mt-4 text-xs leading-6 text-muted-foreground">Fun games & team building sudah termasuk Paket Premium sesuai rincian paket. Agenda di atas tidak otomatis termasuk; penambahan fasilitator, perlengkapan, atau hadiah dikonfirmasi terpisah.</p>
+        <p className="mt-4 text-xs leading-6 text-muted-foreground">{offer ? "Fasilitas yang termasuk tercantum pada masing-masing pilihan hotel. Agenda tambahan di atas tidak otomatis termasuk dalam harga." : "Fun games & team building sudah termasuk Paket Premium sesuai rincian paket. Agenda di atas tidak otomatis termasuk; penambahan fasilitator, perlengkapan, atau hadiah dikonfirmasi terpisah."}</p>
       </div> : null}
     </section>
 
@@ -113,14 +132,14 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
       {hotelOptions?.length ? <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {hotelOptions.map((option) => <HotelOptionCard key={option.label} plan={plan} option={option} />)}
       </div> : <PackageCarousel plan={plan} />}
-      <ul className="mt-6 space-y-1.5 text-xs leading-5 text-muted-foreground">{plan.notes.map(n => <li key={n}>* {n}</li>)}</ul>
+      {offer ? <p className="mt-6 text-xs leading-5 text-muted-foreground">Harga berlaku untuk {plan.pax} peserta sesuai tanggal dan fasilitas masing-masing pilihan hotel. Layanan di luar daftar fasilitas tidak termasuk dalam total penawaran.</p> : <ul className="mt-6 space-y-1.5 text-xs leading-5 text-muted-foreground">{plan.notes.map(n => <li key={n}>* {n}</li>)}</ul>}
     </section>
 
     {plan.payment ? <PaymentSection plan={plan} hotelOptions={hotelOptions} /> : null}
 
     <section className="tp-section">
       <SectionHead no={plan.payment ? "05" : "04"} eyebrow="Keunggulan" title="Kenapa bersama Nempo" />
-      <ul className="tp-grid mt-8 sm:grid-cols-2">{plan.advantages.map((a, i) => <li key={a} className="tp-cell sm:last:odd:col-span-2 grid grid-cols-[2rem_minmax(0,1fr)] text-sm leading-6"><span className="tp-meta pt-0.5">{String(i + 1).padStart(2, "0")}</span><span>{a}</span></li>)}</ul>
+      <ul className="tp-grid mt-8 sm:grid-cols-2">{advantages.map((a, i) => <li key={a} className="tp-cell sm:last:odd:col-span-2 grid grid-cols-[2rem_minmax(0,1fr)] text-sm leading-6"><span className="tp-meta pt-0.5">{String(i + 1).padStart(2, "0")}</span><span>{a}</span></li>)}</ul>
 
       {plan.creativeBenefits?.length ? <div className="mt-10" data-no-deer>
         <h4 className="tp-title text-xl sm:text-2xl">Lebih dari perjalanan, pengalaman khas NEMPO</h4>
@@ -136,7 +155,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
       {plan.bonus?.length ? <div className="tp-dark mt-10 rounded-2xl p-6 sm:p-10" data-no-deer>
         <p className="tp-hero-eyebrow">Bonus dari Nempo</p>
         <h4 className="tp-title mt-3 max-w-2xl text-2xl sm:text-3xl">Merchandise Garut & dokumentasi kegiatan</h4>
-        <p className="mt-3 max-w-2xl text-sm leading-7 opacity-75">Agency lain biasanya mengirim file mentah beberapa hari setelah acara. Nempo merapikannya jadi satu halaman website dan merilis laporan di hari yang sama.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-7 opacity-75">Bonus merchandise Garut satu paket per peserta, halaman dokumentasi digital, dan live report kegiatan dari Nempo.</p>
         <div className="mt-8 grid gap-8 md:grid-cols-2">{plan.bonus.map(b => { const Icon = BONUS_ICONS[b.id] ?? Camera; return <article key={b.id} className="tp-dark-item flex gap-4 pt-6">
           <span className="tp-dark-icon grid size-11 shrink-0 place-items-center rounded-full"><Icon className="size-5" strokeWidth={1.5} /></span>
           <div className="min-w-0">
@@ -149,7 +168,7 @@ function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: Cli
     </section>
 
     {plan.entertainment?.length || plan.mcOptions?.length ? <section className="tp-section">
-      <SectionHead no={plan.payment ? "06" : "05"} eyebrow="Hiburan & MC" title="Hiburan dan pembawa acara sesuai suasana" desc="Pilih salah satu. Formasi, durasi, dan biayanya disesuaikan dengan konsep acara dan anggaran yang diambil." />
+      <SectionHead no={plan.payment ? "06" : "05"} eyebrow="Hiburan & MC" title="Hiburan dan pembawa acara" desc={offer ? `${offer.eventDetails.join(' · ')}. Pilihan formasi lain merupakan alternatif; perubahan layanan mengikuti penawaran yang disepakati.` : "Pilih salah satu. Formasi, durasi, dan biayanya disesuaikan dengan konsep acara dan anggaran yang diambil."} />
       <div className="tp-grid mt-8 sm:grid-cols-2 lg:grid-cols-4">{plan.entertainment?.map(o => { const Icon = ENTERTAINMENT_ICONS[o.id] ?? Music2; return <article key={o.id} className="tp-cell">
         <span className="tp-icon grid size-10 place-items-center rounded-full"><Icon className="size-[18px]" strokeWidth={1.5} /></span>
         <p className="mt-5 font-semibold tracking-tight">{o.name}</p>
@@ -304,7 +323,7 @@ function PaymentSection({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions
       </div>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">≈ {rp(row.dpPerPax)} DP per peserta</p>
     </li>)}</ul>
-    <p className="mt-3 text-xs leading-5 text-muted-foreground">DP dihitung dari total perkiraan tiap pilihan di halaman ini. Bila pilihan diubah, DP dan pelunasan dihitung ulang. Pembayaran dan konfirmasi dilakukan lewat kontak resmi Nempo.</p>
+    <p className="mt-3 text-xs leading-5 text-muted-foreground">DP dihitung dari total penawaran pilihan hotel atau paket yang disetujui. Bila pilihan diubah, DP dan pelunasan dihitung ulang. Pembayaran dan konfirmasi dilakukan lewat kontak resmi Nempo.</p>
   </section>;
 }
 

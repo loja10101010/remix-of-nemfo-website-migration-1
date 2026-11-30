@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Sesuaikan keterangan halaman klien dengan harga dan fasilitas paket terbaru; hapus klaim paket lama yang tidak sesuai.
+
 - [x] Hapus kata “final” pada halaman klien agar penawaran tampil profesional.
 
 - [x] Tanam isi halaman klien dan pilihan hotel agar tetap terbuka setelah remix meskipun data/koneksi belum tersedia; pertahankan revisi baru yang sengaja disimpan.
