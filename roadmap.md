@@ -52,5 +52,6 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] Isi bawaan restore-after-remix.sql masuk: 11 slide beranda, 7 mitra, 12 portofolio kegiatan, alias admin, catatan arsip media
 - [x] Isi bawaan menyusul masuk: database/tour-travel-content.sql (teks halaman Tour & Travel) dan database/team-base-prices-content.sql (28 baris harga dasar, 25 sudah berisi harga, 14 baris hotel Sabda Alam)
 - [ ] Akun tim dan admin belum dibuat
-- [ ] Sesuaikan tes harga bus dengan keputusan pemilik: default 3 bus.
-- [ ] Pastikan lembar kerja keuangan Nempo Tim tersedia beserta harga dan perhitungannya setelah rekonstruksi.
+- [x] Sesuaikan tes harga bus dengan keputusan pemilik: default 3 bus; 32 tes terkait lulus.
+- [ ] Verifikasi lembar kerja keuangan Nempo Tim setelah masuk: 28 baris harga tersedia, tetapi login tertahan password yang ditolak karena lemah.
+- [ ] Aktifkan akses tim: password tersimpan aman tetapi perlu diganti dengan yang lebih kuat; akses admin tetap melalui verifikasi email pemilik di /admin → Aktifkan akun.

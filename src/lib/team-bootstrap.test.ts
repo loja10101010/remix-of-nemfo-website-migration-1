@@ -66,4 +66,9 @@ describe('configured team access', () => {
     expect(await invoke(input)).toEqual({ ok: false });
     expect(mocks.upsert).not.toHaveBeenCalled();
   });
+  it('reports a rejected weak password without granting membership', async () => {
+    mocks.createUser.mockResolvedValue({ data: { user: null }, error: { code: 'weak_password' } });
+    await expect(invoke(input)).rejects.toThrow('Password tim ditolak karena terlalu lemah');
+    expect(mocks.upsert).not.toHaveBeenCalled();
+  });
 });

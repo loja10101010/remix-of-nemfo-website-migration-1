@@ -9,7 +9,10 @@ export const ensureConfiguredTeamAccount = createServerFn({ method: 'POST' })
   .inputValidator((d) => z.object({ password: z.string().min(8).max(72) }).parse(d))
   .handler(async ({ data }) => {
     const configuredPassword = process.env['NEMPO_TEAM_BOOTSTRAP_PASSWORD'];
-    if (!configuredPassword) return { ok: false };
+    if (!configuredPassword) {
+      console.warn('Team account provisioning: server credential unavailable');
+      return { ok: false };
+    }
     const encoder = new TextEncoder();
     const [expected, supplied] = await Promise.all([
       crypto.subtle.digest('SHA-256', encoder.encode(configuredPassword)),
@@ -30,7 +33,13 @@ export const ensureConfiguredTeamAccount = createServerFn({ method: 'POST' })
       email: teamLoginAddress(FIRST_TEAM_ID), password: data.password, email_confirm: true,
     });
     // Existing identities are never reset or overwritten, including concurrent requests.
-    if (error || !created.user) return { ok: false };
+    if (error || !created.user) {
+      console.warn('Team account provisioning failed', error?.code ?? 'no-user');
+      if (error?.code === 'weak_password') {
+        throw new Error('Password tim ditolak karena terlalu lemah. Pengelola perlu menyimpan password yang lebih kuat melalui formulir aman.');
+      }
+      return { ok: false };
+    }
     const id = created.user.id;
     const steps = [
       await supabaseAdmin.from('profiles').upsert({ id, username: FIRST_TEAM_ID, display_name: 'Nempo Team' }),
