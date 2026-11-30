@@ -219,7 +219,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
       </ul>
       {contents.excluded.length ? <div className="mt-5 border-t border-border pt-4"><h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Belum termasuk</h4><ul className="mt-3 space-y-2 text-sm text-muted-foreground">{contents.excluded.map(line => <li key={line.item} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0" /><span>{line.item}</span></li>)}</ul></div> : null}
       </details>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi ketersediaan dan lingkup acara.</p>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">Untuk {plan.pax} peserta.</p>
     </div>
   </article>;
 }
@@ -248,7 +248,7 @@ function HotelOptionCard({ plan, option }: { plan: TravelPlan; option: ClientPac
           {option.facilities.map((f, i) => <li key={i} className="flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0 break-words">{f}</span></li>)}
         </ul>
       </details>
-      <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi ketersediaan dan lingkup acara.</p>
+      <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">Untuk {plan.pax} peserta.</p>
     </div>
   </article>;
 }

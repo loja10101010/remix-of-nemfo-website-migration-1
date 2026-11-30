@@ -27,11 +27,6 @@ describe("halaman klien Tour & Travel hanya menampilkan harga total", () => {
     expect(clientPage).toContain("rp(t.perPax)");
   });
 
-  it("tetap menampilkan catatan harga perkiraan", () => {
-    expect(clientPage).toContain("plan.notes.map");
-    expect(clientPage).toContain("Harga final menunggu konfirmasi ketersediaan");
-  });
-
   it("tidak menyebut vendor di halaman klien karena layanan disediakan Nempo sendiri", () => {
     expect(clientPage.toLowerCase()).not.toContain("vendor");
     expect(planCopy.toLowerCase()).not.toContain("vendor");

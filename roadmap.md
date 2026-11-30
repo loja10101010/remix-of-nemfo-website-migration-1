@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Hapus kata “final” pada halaman klien agar penawaran tampil profesional.
+
+- [x] Tanam isi halaman klien dan pilihan hotel agar tetap terbuka setelah remix meskipun data/koneksi belum tersedia; pertahankan revisi baru yang sengaja disimpan.
+
 - [ ] Pindahkan keterangan umum paket di atas pengali; personal + sharing menghitung pax; Sabda Alam tetap tersedia 16–18 Desember.
 - [x] Pertahankan harga dan hitungan Sabda Alam sesuai kiriman; jangan ubah jumlah malam dari jadwal umum.
 
