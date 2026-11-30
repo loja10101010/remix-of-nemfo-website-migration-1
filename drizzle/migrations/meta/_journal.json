@@ -8,6 +8,27 @@
       "when": 1796039666727,
       "tag": "0000_nempo_garut_baseline",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796039791387,
+      "tag": "0001_nempo_team_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796039817109,
+      "tag": "0002_nempo_banner_and_portfolio_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796039903739,
+      "tag": "0003_nempo_team_functions",
+      "breakpoints": true
     }
   ]
 }

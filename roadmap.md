@@ -48,7 +48,8 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] Kode, halaman, gambar, dan tes disalin; build jalan
 - [x] 13 foto/video diunggah ulang ke penyimpanan proyek ini (pointer bukan proyek lama lagi)
 - [x] 24 tabel + 46 aturan akses + pemicu admin dipasang dari database/nempo-database.sql
-- [ ] 19 tabel ruang kerja tim belum ada (portfolio_events, page_content, profiles, team_*, lomba_pendaftaran) — tidak ikut di dalam salinan database; butuh ekspor dari pemilik atau rekonstruksi dari definisi tipe lama
-- [ ] Isi bawaan menyusul setelah tabel itu ada: restore-after-remix.sql, tour-travel-content.sql, team-base-prices-content.sql
+- [x] 19 tabel ruang kerja tim dibangun ulang dari definisi tipe lama (portfolio_events, page_content, profiles, team_*, lomba_pendaftaran) + 4 fungsi ruang kerja: cadangan lembar kerja, pemulihan, dan buka paket klien
+- [x] Isi bawaan restore-after-remix.sql masuk: 11 slide beranda, 7 mitra, 12 portofolio kegiatan, alias admin, catatan arsip media
+- [ ] Isi bawaan menyusul: database/tour-travel-content.sql dan database/team-base-prices-content.sql (15 harga dasar) belum diperiksa kecocokannya
 - [ ] Akun tim dan admin belum dibuat
 - [ ] 2 tes harga bus gagal di proyek asal juga (default 3 bus vs perkiraan tes 1 bus) — perlu keputusan pemilik
