@@ -43,3 +43,12 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] Rapikan fasilitas pada kartu penawaran dan tampilkan penjelasan bonus tanpa mengubah harga atau bagian halaman lain.
 - [x] Pulihkan 36 harga dan tiga paket hotel dari foto/revisi terakhir yang disetujui; salinan JSON/SQL ikut proyek, tersedia untuk pengelola, dan kartu klien diuji dengan kode 171819. Ini rekonstruksi, bukan cadangan database lama.
 - [x] Periksa penyebab kartu klien kembali ke paket lama: data paket kosong setelah remix memicu penawaran bawaan.
+
+## Migrasi ke proyek ini (30 Nov 2026)
+- [x] Kode, halaman, gambar, dan tes disalin; build jalan
+- [x] 13 foto/video diunggah ulang ke penyimpanan proyek ini (pointer bukan proyek lama lagi)
+- [x] 24 tabel + 46 aturan akses + pemicu admin dipasang dari database/nempo-database.sql
+- [ ] 19 tabel ruang kerja tim belum ada (portfolio_events, page_content, profiles, team_*, lomba_pendaftaran) — tidak ikut di dalam salinan database; butuh ekspor dari pemilik atau rekonstruksi dari definisi tipe lama
+- [ ] Isi bawaan menyusul setelah tabel itu ada: restore-after-remix.sql, tour-travel-content.sql, team-base-prices-content.sql
+- [ ] Akun tim dan admin belum dibuat
+- [ ] 2 tes harga bus gagal di proyek asal juga (default 3 bus vs perkiraan tes 1 bus) — perlu keputusan pemilik
