@@ -9,6 +9,15 @@ import { paymentRows } from './travel-plan-cost';
 const snapshot = parseWorksheetBackup(readFileSync('database/team-worksheet-recovery.json', 'utf8'));
 
 describe('owner-approved hotel recovery', () => {
+  it('ships the same worksheet data in the JSON and insert-only SQL recovery', () => {
+    const sql = readFileSync('database/restore-team-worksheet.sql', 'utf8');
+    const documents = [...sql.matchAll(/'((?:[^']|'')*)'::jsonb/g)]
+      .map(match => JSON.parse(match[1].replaceAll("''", "'")))
+      .filter(value => value.format === 'nempo-team-worksheet');
+    expect(documents.length).toBeGreaterThan(0);
+    const original = JSON.parse(readFileSync('database/team-worksheet-recovery.json', 'utf8'));
+    for (const document of documents) expect(document).toEqual(original);
+  });
   it('restores the owner-approved 15 percent markup', () => {
     expect(snapshot.settings.markup).toBe('15');
   });

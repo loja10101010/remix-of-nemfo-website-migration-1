@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Satukan penawaran terbaru, data lembar kerja, dan petunjuk pemulihan bersama kode untuk Git sync; periksa kesamaan salinan JSON/SQL tanpa menyertakan akun atau secret.
+
 - [x] Turunkan markup menjadi 15%; selaraskan total tiga hotel, pembayaran, dan salinan pemulihan.
 
 - [x] Sesuaikan keterangan halaman klien dengan harga dan fasilitas paket terbaru; hapus klaim paket lama yang tidak sesuai.
